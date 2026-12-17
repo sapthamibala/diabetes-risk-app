@@ -1,0 +1,11 @@
+# Streamlit app requirements.
+# scikit-learn must match the version that saved the models (see results/joint_config.json -> sklearn_version).
+streamlit>=1.50          # width="stretch" for tables (use_container_width was removed)
+pandas>=2.2
+numpy>=2.0
+scikit-learn==1.9.1
+joblib>=1.4
+# TabPFN is needed when the app model is TabPFN or a hybrid. Without it the app uses the fallback model.
+# Pin it to the version that made the results (see models/tabpfn_config.json -> tabpfn_version), e.g. tabpfn==X.Y.Z
+# It installs PyTorch and downloads ~0.9 GB of weights on first use, so it may be too heavy for free hosting.
+# tabpfn
