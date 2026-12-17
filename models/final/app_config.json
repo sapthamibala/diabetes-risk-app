@@ -1,0 +1,77 @@
+{
+  "approach": "joint",
+  "app_model": "Hybrid2_RF_TabPFN",
+  "fallback_model": "RandomForest",
+  "app_model_selection_auc": {
+    "MLP": 0.8769,
+    "TabPFN": 0.8767,
+    "Hybrid1_LR_TabPFN": 0.8794,
+    "Hybrid2_RF_TabPFN": 0.882,
+    "LogisticRegression": 0.8692,
+    "RandomForest": 0.8812
+  },
+  "models": [
+    "MLP",
+    "TabPFN",
+    "Hybrid1_LR_TabPFN",
+    "Hybrid2_RF_TabPFN"
+  ],
+  "reduced_models": [
+    "MLP",
+    "LogisticRegression",
+    "RandomForest"
+  ],
+  "model_files": {
+    "MLP": "joint_MLP.joblib",
+    "LogisticRegression": "joint_LogisticRegression.joblib",
+    "RandomForest": "joint_RandomForest.joblib"
+  },
+  "thresholds": {
+    "MLP": {
+      "UCI": 0.17,
+      "CDC": 0.65
+    },
+    "TabPFN": {
+      "UCI": 0.38,
+      "CDC": 0.22
+    },
+    "Hybrid1_LR_TabPFN": {
+      "UCI": 0.24,
+      "CDC": 0.36
+    },
+    "Hybrid2_RF_TabPFN": {
+      "UCI": 0.29,
+      "CDC": 0.45
+    },
+    "LogisticRegression": {
+      "UCI": 0.38,
+      "CDC": 0.61
+    },
+    "RandomForest": {
+      "UCI": 0.38,
+      "CDC": 0.6
+    }
+  },
+  "hybrid_partners": {
+    "Hybrid1_LR_TabPFN": "LogisticRegression",
+    "Hybrid2_RF_TabPFN": "RandomForest"
+  },
+  "blend_weights": {
+    "Hybrid1_LR_TabPFN": 0.3,
+    "Hybrid2_RF_TabPFN": 0.65
+  },
+  "votes_needed": {
+    "UCI": 2,
+    "CDC": 2
+  },
+  "reduced_votes_needed": 2,
+  "tabpfn": {
+    "context_files": {
+      "joint": "joint_tabpfn_context_joint.csv"
+    },
+    "n_estimators": 4,
+    "random_state": 42
+  },
+  "results_file": "final_app_results_joint.csv",
+  "sklearn_version_models": "1.9.1"
+}
